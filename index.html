@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 1.3: Nghề CNTT - Mạng và An toàn thông tin</title>
+<script>MathJax={tex:{inlineMath:[["\\(","\\)"]],processEscapes:true},options:{skipHtmlTags:["script","noscript","style","textarea","pre"]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f0f5ff;--surface:#fff;--surface2:#f5f8ff;--border:#a0bce8;
+--accent:#1a6fd4;--accent-light:#dce8ff;--accent2:#003a7b;
+--text:#1a1a2e;--muted:#5a6a8a;
+--green:#38b000;--green-light:#d8f3dc;--red:#e63946;--red-light:#ffcad4;
+--radius:16px;--radius-sm:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Times New Roman',Times,serif;font-size:20px;line-height:1.6;min-height:100vh;}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:2px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:75px;box-shadow:0 4px 15px rgba(0,0,0,0.04);}
+.site-header h1{font-size:22px;font-weight:bold;color:var(--accent2);}
+.timer-pill{display:flex;align-items:center;gap:8px;background:var(--accent-light);border:2px solid var(--accent);border-radius:100px;padding:8px 20px;font-size:18px;font-weight:bold;color:var(--accent2);}
+.timer-dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1.2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.main{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+.hero{text-align:center;padding:3rem 2rem 2.5rem;background:linear-gradient(135deg,#1a6fd4 0%,#003a7b 100%);border:2px solid #003a7b;border-radius:24px;margin-bottom:2.5rem;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,58,123,0.3);}
+.hero::before{content:"⚡";position:absolute;top:10px;right:20px;font-size:40px;opacity:0.5;}
+.hero::after{content:"🔭";position:absolute;bottom:10px;left:20px;font-size:40px;opacity:0.5;}
+.hero-badge{display:inline-block;background:var(--surface);color:var(--accent2);font-size:16px;font-weight:bold;text-transform:uppercase;padding:8px 20px;border-radius:100px;margin-bottom:1rem;}
+.hero h2{font-size:26px;font-weight:bold;color:#fff;margin-bottom:.5rem;line-height:1.35;}
+.hero p{color:#dce8ff;font-size:19px;font-weight:bold;}
+.info-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;}
+.info-pill{background:rgba(255,255,255,0.85);border-radius:100px;padding:8px 20px;font-size:17px;display:flex;align-items:center;gap:6px;}
+.info-pill strong{color:var(--accent2);font-weight:bold;}
+.section-header{display:flex;align-items:center;gap:14px;margin:3.5rem 0 1.8rem;background:var(--surface);padding:16px 24px;border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,0.04);border-left:8px solid var(--accent2);}
+.section-num{width:42px;height:42px;background:var(--accent2);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0;}
+.section-title{font-size:22px;font-weight:bold;color:var(--text);text-transform:uppercase;}
+.section-sub{font-size:17px;color:var(--muted);margin-top:2px;}
+.qcard{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:1.8rem;margin-bottom:1.5rem;transition:all .3s;box-shadow:0 4px 15px rgba(0,0,0,0.02);}
+.qcard:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.07);}
+.qcard.answered{border-color:var(--accent2);background:#f5f8ff;}
+.qcard-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.5rem;}
+.qnum-badge{flex-shrink:0;background:var(--accent-light);border:1px solid var(--accent);border-radius:8px;padding:8px 18px;font-size:20px;font-weight:bold;color:var(--accent2);margin-top:1px;white-space:nowrap;}
+.qtext{font-size:20px;line-height:1.7;color:var(--text);width:100%;}
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:14px 20px;background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:20px;color:var(--text);text-align:left;line-height:1.5;width:100%;transition:all .2s;font-family:'Times New Roman',Times,serif;}
+.opt:hover{background:#e8f0ff;border-color:var(--accent);transform:translateX(4px);}
+.opt.selected{background:#e8f0ff;border-color:var(--accent2);font-weight:bold;}
+.opt.correct{border-color:var(--green);background:var(--green-light);}
+.opt.wrong{border-color:var(--red);background:var(--red-light);}
+.opt-key{flex-shrink:0;width:30px;height:30px;background:white;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;color:var(--muted);}
+.opt.selected .opt-key{background:var(--accent2);color:white;border-color:var(--accent2);}
+.opt.correct .opt-key{background:var(--green);color:white;border-color:var(--green);}
+.opt.wrong .opt-key{background:var(--red);color:white;border-color:var(--red);}
+.tf-scenario{background:var(--accent-light);border-left:5px solid var(--accent);border-radius:0 10px 10px 0;padding:1rem 1.4rem;margin-bottom:1.4rem;font-size:19px;line-height:1.7;}
+.tf-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px dashed var(--border);}
+.tf-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.tf-label{font-size:20px;color:var(--text);margin-bottom:1rem;line-height:1.6;}
+.tf-label .lvl{font-size:13px;font-weight:bold;color:var(--accent);background:var(--accent-light);padding:2px 10px;border-radius:100px;margin-right:6px;vertical-align:middle;}
+.tf-btns{display:flex;gap:14px;}
+.tf-btn{padding:10px 30px;background:var(--surface);border:2px solid var(--border);border-radius:100px;cursor:pointer;font-size:18px;font-weight:bold;color:var(--muted);transition:all .2s;font-family:'Times New Roman',Times,serif;}
+.tf-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+.tf-btn.sel-true{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.tf-btn.sel-false{background:var(--red-light);border-color:var(--red);color:var(--red);}
+.tf-btn.rev-correct{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.tf-btn.rev-wrong{background:var(--red-light);border-color:var(--red);color:var(--red);}
+.saq-input-wrap{display:flex;align-items:center;gap:14px;margin-top:1rem;}
+.saq-input{font-size:22px;font-weight:bold;font-family:monospace;border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 18px;width:200px;text-align:center;background:var(--surface2);color:var(--text);}
+.saq-input:focus{outline:none;border-color:var(--accent2);background:white;}
+.saq-input.answered{border-color:var(--accent2);}
+.saq-unit{font-size:18px;color:var(--muted);}
+.saq-input.correct-ans{background:var(--green-light);border-color:var(--green);}
+.saq-input.wrong-ans{background:var(--red-light);border-color:var(--red);}
+.img-thumb-wrap{text-align:center;padding:.5rem;background:#f0f5ff;border-radius:10px;margin:.8rem 0;}
+.img-thumb{cursor:zoom-in;display:block;max-height:280px;width:auto;max-width:100%;margin:0 auto;border-radius:8px;}
+.img-thumb:hover{opacity:.88;}
+.img-thumb-hint{font-size:13px;color:var(--muted);margin-top:.4rem;font-style:italic;}
+.lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;cursor:zoom-out;align-items:center;justify-content:center;}
+.lightbox-overlay.active{display:flex;}
+.lightbox-overlay img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:8px;}
+.lightbox-close{position:fixed;top:16px;right:20px;color:white;font-size:36px;cursor:pointer;z-index:10000;background:rgba(0,0,0,.4);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.submit-area{text-align:center;margin-top:3.5rem;padding:3rem 2rem;background:linear-gradient(135deg,var(--accent-light) 0%,#f0f5ff44 100%);border-radius:var(--radius);border:2px solid var(--accent);}
+.submit-btn{background:var(--accent2);color:white;border:none;border-radius:100px;padding:16px 56px;font-size:24px;font-weight:bold;cursor:pointer;font-family:'Times New Roman',Times,serif;transition:all .2s;box-shadow:0 6px 20px rgba(0,58,123,0.4);}
+.submit-btn:hover{transform:translateY(-3px) scale(1.02);}
+#report{display:none;}
+.report-hero{text-align:center;padding:3rem 2rem;background:linear-gradient(135deg,var(--accent-light) 0%,#a0bce8 100%);border-radius:24px;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+.report-hero::before{content:"🎉";position:absolute;top:15px;left:20px;font-size:50px;opacity:0.8;}
+.report-hero::after{content:"🏆";position:absolute;bottom:15px;right:20px;font-size:50px;opacity:0.8;}
+.report-hero h2{font-size:30px;font-weight:bold;color:var(--accent2);}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:2rem;}
+.stat-card{background:rgba(255,255,255,0.9);border-radius:var(--radius-sm);padding:1.2rem;}
+.stat-label{font-size:15px;font-weight:bold;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.stat-val{font-size:28px;font-weight:bold;color:var(--accent2);}
+.end-btn{display:block;margin:2rem auto 0;background:var(--accent2);color:#fff;border:none;border-radius:100px;padding:14px 48px;font-size:20px;font-weight:bold;cursor:pointer;font-family:'Times New Roman',Times,serif;}
+.qnav{position:fixed;top:20px;left:20px;width:280px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:0 4px 15px rgba(0,0,0,0.06);z-index:50;}
+.qnav-header{margin-bottom:1rem;padding-bottom:1rem;border-bottom:2px solid var(--border);text-align:center;}
+.qnav-header h1{font-size:17px;font-weight:bold;color:var(--accent2);line-height:1.35;margin-bottom:.8rem;text-transform:uppercase;}
+.qnav-header .timer-pill{width:100%;justify-content:center;background:transparent;border:none;padding:6px 0 4px;font-family:'Consolas','Lucida Console','Courier New',monospace;font-size:54px;font-weight:800;letter-spacing:10px;color:var(--accent);font-variant-numeric:tabular-nums;}
+.qnav-header .timer-dot{display:none;}
+.qnav-header .timer-pill.warn{color:var(--red);}
+.qnav-score-label{display:none;font-size:12px;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.qnav-score-label.show{display:block;}
+.qnav-badge{display:inline-block;background:var(--accent-light);color:var(--accent2);font-size:11px;font-weight:bold;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:.6rem;letter-spacing:.5px;}
+.qnav-subtitle{font-size:13px;color:var(--muted);font-weight:bold;margin-bottom:.8rem;}
+.qnav-info-pills{display:flex;flex-direction:column;gap:6px;margin-top:.8rem;}
+.qnav-info-pill{background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center;}
+.qnav-info-pill strong{color:var(--accent2);}
+.qnav-title{font-size:16px;font-weight:bold;text-transform:uppercase;color:var(--accent2);margin-bottom:.8rem;text-align:center;letter-spacing:.5px;}
+.qnav-section{margin-bottom:1rem;}
+.qnav-label{font-size:13px;font-weight:bold;color:var(--muted);text-transform:uppercase;margin-bottom:.5rem;}
+.qnav-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+.qnav-item{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:var(--muted);background:var(--surface2);border:2px solid var(--border);border-radius:50%;cursor:pointer;transition:all .15s;}
+.qnav-item:hover{border-color:var(--accent);color:var(--accent2);transform:scale(1.06);}
+.qnav-item.answered{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+.qnav-item.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qnav-item.incorrect{background:var(--red);border-color:var(--red);color:#fff;}
+.qnav-submit-btn{display:block;width:100%;box-sizing:border-box;margin-top:1rem;background:var(--accent2);color:#fff;border:none;border-radius:100px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer;font-family:'Times New Roman',Times,serif;transition:all .2s;box-shadow:0 4px 12px rgba(0,58,123,0.3);text-align:center;}
+.qnav-submit-btn:hover{transform:translateY(-2px) scale(1.02);}
+@media(min-width:1181px){.main{margin-left:320px;max-width:none;}.site-header{display:none;}}
+@media(max-width:1180px){
+  .qnav{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;max-height:none;border-radius:0;border-width:2px 0 0 0;display:flex;align-items:center;gap:14px;overflow-x:auto;overflow-y:hidden;padding:.6rem 1rem;}
+  .qnav-title,.qnav-header,.qnav-submit-btn{display:none;}
+  .qnav-section{margin-bottom:0;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .qnav-label{margin-bottom:0;white-space:nowrap;}
+  .qnav-grid{grid-template-columns:none;grid-auto-flow:column;gap:6px;}
+  .qnav-item{width:34px;height:34px;flex-shrink:0;}
+  .main{padding-bottom:5.5rem;}
+}
+
+.solution-box{background:#eef4ff;border:1px solid #a0bce8;border-left:6px solid var(--accent);border-radius:var(--radius-sm);padding:1.5rem;margin-top:1.2rem;}
+.sol-head{font-size:16px;font-weight:bold;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem;display:flex;align-items:center;gap:6px;}
+.sol-head::before{content:"💡";}
+.sol-body{font-size:18px;color:var(--text);line-height:1.7;}
+.sol-body strong{color:var(--accent2);}
+
+.rcard{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.8rem;}
+.rcard-q{font-size:20px;color:var(--text);margin-bottom:1.2rem;line-height:1.6;}
+.saq-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:18px;margin-top:.8rem;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);}
+.saq-given{font-size:20px;font-weight:bold;font-family:monospace;padding:6px 14px;border-radius:8px;}
+.saq-given.correct{background:var(--green-light);color:var(--green);}
+.saq-given.wrong{background:var(--red-light);color:var(--red);}
+.saq-correct-ans{font-size:17px;color:#1a7a00;font-weight:bold;}
+.score-mode{font-size:72px !important;letter-spacing:2px !important;line-height:1;}
+.timer-pill.score-mode{font-size:44px !important;letter-spacing:2px !important;}.site-header .timer-pill,.qnav-header .timer-pill{display:none !important;}</style>
+</head><body>
+<header class="site-header"><h1>⚡ Bài 1.3: Nghề CNTT - Mạng và An toàn thông tin</h1><div class="timer-pill"><div class="timer-dot"></div><span id="timerDisplay">00:00</span></div></header>
+<div class="qnav" id="qnav">
+<div class="qnav-header">
+  <div class="qnav-badge">Tin học · Bài 1</div>
+  <h1>Bài 1.3: Nghề CNTT - Mạng và An toàn thông tin</h1>
+  <div class="qnav-score-label" id="qnavScoreLabel">Điểm số</div>
+  <div class="timer-pill"><div class="timer-dot" id="timerDotNav"></div><span id="timerDisplayNav">00:00</span></div>
+  
+</div>
+<div class="qnav-title">Danh sách câu hỏi</div>
+<div class="qnav-section"><div class="qnav-label">Phần 1</div><div class="qnav-grid"><div class="qnav-item" data-target="q1" id="nav_q1">1</div><div class="qnav-item" data-target="q2" id="nav_q2">2</div><div class="qnav-item" data-target="q3" id="nav_q3">3</div><div class="qnav-item" data-target="q4" id="nav_q4">4</div><div class="qnav-item" data-target="q5" id="nav_q5">5</div><div class="qnav-item" data-target="q6" id="nav_q6">6</div><div class="qnav-item" data-target="q7" id="nav_q7">7</div><div class="qnav-item" data-target="q8" id="nav_q8">8</div><div class="qnav-item" data-target="q9" id="nav_q9">9</div><div class="qnav-item" data-target="q10" id="nav_q10">10</div></div></div>
+<button class="qnav-submit-btn" id="qnavSubmitBtn" onclick="submitQuiz()">Nộp bài</button>
+</div>
+<div class="main">
+<div class="hero">
+<div class="hero-badge">Tin học · Bài 1</div>
+<h2>Bài 1.3: Nghề CNTT - Mạng và An toàn thông tin</h2>
+<div class="info-pills">
+  
+</div>
+</div>
+<div id="quiz">
+<div class="qcard" id="q1"><div class="qcard-top"><div class="qnum-badge">Câu 1</div><div class="qtext">Một trong những công việc của kỹ sư quản trị mạng là gì?</div></div><div class="opts" data-q="q1" data-ans="A"><button class="opt" data-v="A"><div class="opt-key">A</div>Bảo vệ mạng trước nguy cơ virus và tấn công mạng.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Thiết kế giao diện trang web.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Lập trình trò chơi điện tử.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Thiết kế phần cứng máy tính.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: A</strong><br>Ngoài việc duy trì hoạt động của mạng, kỹ sư quản trị mạng còn có nhiệm vụ bảo vệ hệ thống trước virus, các cuộc tấn công mạng và hành vi đánh cắp thông tin.</div></div></div><div class="qcard" id="q2"><div class="qcard-top"><div class="qnum-badge">Câu 2</div><div class="qtext">Yêu cầu về tố chất cá nhân của kỹ sư an toàn thông tin gồm những tố chất nào?</div></div><div class="opts" data-q="q2" data-ans="C"><button class="opt" data-v="A"><div class="opt-key">A</div>Tỉ mỉ; linh hoạt trong xử lý tình huống; trung thực.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Tỉ mỉ; biết lắng nghe, đặt câu hỏi; tư duy logic.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Cẩn thận; chịu được áp lực; có óc sáng tạo.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Khả năng lãnh đạo; nhanh nhẹn, quyết đoán; phân tích logic.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: C</strong><br>Ba tố chất của kỹ sư an toàn thông tin là cẩn thận, chịu được áp lực và có óc sáng tạo. Phương án A là tố chất của kỹ sư quản trị mạng, phương án B của nhân viên hỗ trợ kỹ thuật, phương án D của quản lý công nghệ thông tin.</div></div></div><div class="qcard" id="q3"><div class="qcard-top"><div class="qnum-badge">Câu 3</div><div class="qtext">Công việc nào sau đây thuộc về nhân viên hỗ trợ kỹ thuật?</div></div><div class="opts" data-q="q3" data-ans="B"><button class="opt" data-v="A"><div class="opt-key">A</div>Cấu hình và điều chỉnh hiệu năng hoạt động của mạng.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Cung cấp, hỗ trợ tài liệu hướng dẫn, thủ tục.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Sửa chữa, vá lỗ hổng an toàn thông tin.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Lên kế hoạch, ngân sách, các chính sách, quy trình, thủ tục.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: B</strong><br>Năm công việc của nhân viên hỗ trợ kỹ thuật gồm: thay thế thiết bị, cài đặt hệ điều hành, phần cứng, phần mềm; giám sát, bảo trì hệ thống mạng; cung cấp, hỗ trợ tài liệu hướng dẫn, thủ tục; kiểm tra, đánh giá kỹ thuật mới; hỗ trợ giải quyết các vấn đề liên quan đến hệ thống quản lý. Phương án A thuộc kỹ sư quản trị mạng, C thuộc kỹ sư an toàn thông tin, D thuộc quản lý công nghệ thông tin.</div></div></div><div class="qcard" id="q4"><div class="qcard-top"><div class="qnum-badge">Câu 4</div><div class="qtext">Vị trí nào được mô tả là &quot;người chuyển đổi ngôn ngữ kinh doanh sang ngôn ngữ kỹ thuật&quot;?</div></div><div class="opts" data-q="q4" data-ans="D"><button class="opt" data-v="A"><div class="opt-key">A</div>Kỹ sư quản trị mạng.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Kỹ sư an toàn thông tin.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Nhân viên hỗ trợ kỹ thuật.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Quản lý công nghệ thông tin.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: D</strong><br>Quản lý công nghệ thông tin là cầu nối giữa bộ phận IT và ban quản lý doanh nghiệp, nói cách khác là người chuyển đổi ngôn ngữ kinh doanh sang ngôn ngữ kỹ thuật. Đây cũng là người đặt nền tảng kiến trúc cho hạ tầng hệ thống CNTT trong doanh nghiệp.</div></div></div><div class="qcard" id="q5"><div class="qcard-top"><div class="qnum-badge">Câu 5</div><div class="qtext">Nội dung nào sau đây KHÔNG phải là công việc của kỹ sư quản trị mạng?</div></div><div class="opts" data-q="q5" data-ans="C"><button class="opt" data-v="A"><div class="opt-key">A</div>Vận hành hệ thống mạng.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Thiết lập mạng theo yêu cầu.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Tư vấn an toàn thông tin cho các bộ phận phát triển phần mềm và phần cứng.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Cấu hình và điều chỉnh hiệu năng hoạt động của mạng.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: C</strong><br>Kỹ sư quản trị mạng có năm công việc: vận hành hệ thống mạng; bảo vệ mạng trước virus, tấn công, xâm nhập; thiết lập mạng theo yêu cầu; cấu hình và điều chỉnh hiệu năng; giải quyết sự cố mạng. Việc tư vấn an toàn thông tin cho bộ phận phát triển phần mềm và phần cứng thuộc về kỹ sư an toàn thông tin, vì vị trí này tham gia ngay từ khâu làm sản phẩm chứ không chỉ xử lý hệ thống đang vận hành.</div></div></div><div class="qcard" id="q6"><div class="qcard-top"><div class="qnum-badge">Câu 6</div><div class="qtext">Vì sao &quot;tinh thần trung thực&quot; được nêu thành một yêu cầu riêng đối với kỹ sư quản trị mạng?</div></div><div class="opts" data-q="q6" data-ans="D"><button class="opt" data-v="A"><div class="opt-key">A</div>Vì họ thường xuyên phải làm việc với khách hàng bên ngoài doanh nghiệp.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Vì họ chịu trách nhiệm lập ngân sách và các chính sách của tổ chức.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Vì họ phải hình dung được những kịch bản tấn công chưa từng xảy ra.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Vì họ nắm trong tay quyền truy cập vào toàn bộ dữ liệu của doanh nghiệp.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: D</strong><br>Kỹ sư quản trị mạng vận hành và quản lý toàn bộ hệ thống mạng, đồng nghĩa với việc nắm quyền truy cập vào dữ liệu của doanh nghiệp. Vì vậy trung thực là yêu cầu bắt buộc về đạo đức nghề nghiệp, bên cạnh hai tố chất tỉ mỉ và linh hoạt trong xử lý tình huống. Phương án A mô tả đặc thù của nhân viên hỗ trợ kỹ thuật, B của quản lý CNTT, C là lý do kỹ sư an toàn thông tin cần óc sáng tạo.</div></div></div><div class="qcard" id="q7"><div class="qcard-top"><div class="qnum-badge">Câu 7</div><div class="qtext">Nhận định nào đúng khi phân tích năm tố chất cá nhân của quản lý công nghệ thông tin (khả năng lãnh đạo; thích thử thách bản thân; ứng xử khéo léo; nhanh nhẹn, quyết đoán; phân tích logic)?</div></div><div class="opts" data-q="q7" data-ans="B"><button class="opt" data-v="A"><div class="opt-key">A</div>Cả năm tố chất đều thuộc nhóm năng lực kỹ thuật chuyên sâu.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Phần lớn thuộc nhóm năng lực quản trị và giao tiếp, chỉ có phân tích logic mang tính kỹ thuật.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Chỉ cần khả năng lãnh đạo, bốn tố chất còn lại là không bắt buộc.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Không có tố chất nào liên quan đến việc làm việc với con người.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: B</strong><br>Trong năm tố chất thì bốn tố chất đầu (lãnh đạo; thích thử thách bản thân; ứng xử khéo léo; nhanh nhẹn, quyết đoán) đều thuộc nhóm năng lực quản trị và giao tiếp, chỉ riêng phân tích logic mang tính kỹ thuật. Điều này cho thấy để lên vị trí quản lý CNTT thì giỏi kỹ thuật thôi là chưa đủ, cần rèn thêm năng lực làm việc với con người ngay từ khi còn ở các vị trí kỹ thuật.</div></div></div><div class="qcard" id="q8"><div class="qcard-top"><div class="qnum-badge">Câu 8</div><div class="qtext">Tình huống: Một doanh nghiệp phát hiện dữ liệu khách hàng bị đánh cắp do một lỗ hổng trong phần mềm nội bộ. Ban giám đốc yêu cầu tìm ra nguyên nhân, vá lỗ hổng và khôi phục lại hệ thống. Vị trí nào chịu trách nhiệm chính trong tình huống này?</div></div><div class="opts" data-q="q8" data-ans="C"><button class="opt" data-v="A"><div class="opt-key">A</div>Nhân viên hỗ trợ kỹ thuật.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Quản lý công nghệ thông tin.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Kỹ sư an toàn thông tin.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Kỹ sư quản trị mạng.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: C</strong><br>Tình huống này khớp trọn vẹn với mô tả của kỹ sư an toàn thông tin: tìm hiểu điểm yếu của hệ thống, sửa chữa và vá lỗ hổng an toàn thông tin, đồng thời tái lập hệ thống khi sự cố an ninh xảy ra. Kỹ sư quản trị mạng tuy cũng có nhiệm vụ bảo vệ mạng nhưng phạm vi là hệ thống mạng đang vận hành, không phải xử lý lỗ hổng phần mềm và khôi phục sau sự cố an ninh.</div></div></div><div class="qcard" id="q9"><div class="qcard-top"><div class="qnum-badge">Câu 9</div><div class="qtext">Tình huống: Một nhân viên phòng kế toán gọi điện báo &quot;máy tính của em bị lỗi, không in được&quot; nhưng không mô tả thêm được gì. Người tiếp nhận cần thuộc vị trí nào và vận dụng kỹ năng nào nhiều nhất?</div></div><div class="opts" data-q="q9" data-ans="D"><button class="opt" data-v="A"><div class="opt-key">A</div>Kỹ sư quản trị mạng – kỹ năng cấu hình và điều chỉnh hiệu năng mạng.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Kỹ sư an toàn thông tin – kỹ năng mã hóa và bảo mật dữ liệu.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Quản lý công nghệ thông tin – kỹ năng tổ chức và quản lý công việc.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Nhân viên hỗ trợ kỹ thuật – kỹ năng lắng nghe và đặt câu hỏi.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: D</strong><br>Đây là tình huống hỗ trợ người dùng nội bộ, thuộc phạm vi của nhân viên hỗ trợ kỹ thuật. Người dùng mô tả sự cố rất mơ hồ nên kỹ năng quyết định là biết lắng nghe và đặt câu hỏi để khoanh vùng nguyên nhân thực sự. Đây cũng chính là nội dung xuất hiện ở cả hai nhóm yêu cầu của vị trí này: vừa là tố chất cá nhân, vừa là kiến thức – kỹ năng cần rèn.</div></div></div><div class="qcard" id="q10"><div class="qcard-top"><div class="qnum-badge">Câu 10</div><div class="qtext">Tình huống: Một doanh nghiệp nhỏ chỉ tuyển được một nhân sự CNTT duy nhất. Người này vừa trực tiếp vận hành hệ thống, vừa làm việc với ban lãnh đạo để lên kế hoạch, ngân sách và xây dựng nền tảng kiến trúc hạ tầng CNTT cho công ty. Theo nội dung bài học, vị trí nào phù hợp nhất với mô tả trên?</div></div><div class="opts" data-q="q10" data-ans="A"><button class="opt" data-v="A"><div class="opt-key">A</div>Quản lý công nghệ thông tin.</button>
+<button class="opt" data-v="B"><div class="opt-key">B</div>Kỹ sư quản trị mạng.</button>
+<button class="opt" data-v="C"><div class="opt-key">C</div>Nhân viên hỗ trợ kỹ thuật.</button>
+<button class="opt" data-v="D"><div class="opt-key">D</div>Kỹ sư an toàn thông tin.</button>
+</div><div class="solution-box" style="display:none"><div class="sol-head">Hướng dẫn giải</div><div class="sol-body"><strong>Đáp án: A</strong><br>Bài học nêu rõ: với một số doanh nghiệp nhỏ, quản lý công nghệ thông tin có thể đồng thời là một thành viên của đội ngũ IT để vận hành hệ thống. Ngoài ra, các đầu việc lên kế hoạch, ngân sách và đặt nền tảng kiến trúc cho hạ tầng hệ thống CNTT đều thuộc về vị trí này. Ba vị trí còn lại không có nhiệm vụ làm việc với ban lãnh đạo về kế hoạch và ngân sách.</div></div></div>
+
+
+<div class="submit-area"><button class="submit-btn" onclick="submitQuiz()">Nộp bài</button></div>
+</div>
+<div id="report" style="display:none">
+<div class="report-hero">
+  <div class="hero-badge" style="background:white;color:var(--accent2);">Kết quả làm bài</div>
+  <h2>Chúc mừng bạn đã hoàn thành! 🎉</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Đã làm</div><div class="stat-val" id="rAnswered">—</div></div>
+    <div class="stat-card"><div class="stat-label">Đúng</div><div class="stat-val" style="color:var(--green);" id="rCorrect">—</div></div>
+    <div class="stat-card"><div class="stat-label">Sai</div><div class="stat-val" style="color:var(--red);" id="rIncorrect">—</div></div>
+    <div class="stat-card"><div class="stat-label">Thời gian</div><div class="stat-val" style="color:#2a6496;" id="rTime">—</div></div>
+  </div>
+</div>
+<div id="reportDetail"></div>
+<div style="text-align:center;margin-top:3rem;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+  <button class="submit-btn" onclick="location.reload()" style="background:#2a6496;">Làm lại bài kiểm tra</button>
+  <button class="submit-btn" onclick="tryClose()" style="background:var(--red);">Kết thúc</button>
+</div>
+</div>
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay"><span class="lightbox-close" onclick="document.getElementById('lightboxOverlay').classList.remove('active')">✕</span><img src="" alt=""></div>
+
+<script>
+
+/* === SCORM WRAPPER (SCORM 2004 + 1.2) === */
+var SCORM=(function(){
+  var api=null,ver=null,inited=false;
+  function checkWin(w){try{if(w.API_1484_11)return{obj:w.API_1484_11,ver:'2004'};if(w.API)return{obj:w.API,ver:'1.2'};}catch(e){}return null;}
+  function findAPI(w,d){d=d||0;if(!w||d>10)return null;var f=checkWin(w);if(f)return f;try{if(w.parent&&w.parent!==w){f=findAPI(w.parent,d+1);if(f)return f;}}catch(e){}if(d===0){try{if(w.opener&&w.opener!==w){f=findAPI(w.opener,1);if(f)return f;}}catch(e){}}return null;}
+  function toHMS(s){var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60;return(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;}
+  function toISO(s){var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60;return'PT'+h+'H'+m+'M'+ss+'S';}
+  function init(){var f=findAPI(window);if(!f)return false;api=f.obj;ver=f.ver;try{var ok=(ver==='2004')?api.Initialize(''):api.LMSInitialize('');if(ok===true||ok==='true'){inited=true;return true;}}catch(e){}return false;}
+  function report(score10,elapsedSec){
+    if(!inited||!api)return;
+    try{
+      if(ver==='2004'){
+        api.SetValue('cmi.score.raw',score10.toFixed(2));api.SetValue('cmi.score.min','0');api.SetValue('cmi.score.max',String(TOTAL));
+        api.SetValue('cmi.score.scaled',(score10/TOTAL).toFixed(4));api.SetValue('cmi.session_time',toISO(elapsedSec));
+        api.SetValue('cmi.completion_status','completed');api.SetValue('cmi.success_status',score10>=TOTAL/2?'passed':'failed');
+        api.Commit('');api.Terminate('');
+      }else{
+        api.LMSSetValue('cmi.core.score.raw',score10.toFixed(2));api.LMSSetValue('cmi.core.score.min','0');api.LMSSetValue('cmi.core.score.max',String(TOTAL));
+        api.LMSSetValue('cmi.core.session_time',toHMS(elapsedSec));api.LMSSetValue('cmi.core.lesson_status','completed');
+        api.LMSCommit('');api.LMSFinish('');
+      }
+    }catch(e){}
+  }
+  return{init:init,report:report};
+})();
+window.addEventListener('load',function(){SCORM.init();});
+
+/* === COUNTDOWN TIMER 45:00 → 0:00 === */
+var DURATION=45*60,startTime=Date.now(),timerDone=false;
+function updateTimerDisplay(rem){
+  var m=Math.floor(rem/60),s=rem%60;
+  var d=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  var nav=document.getElementById('timerDisplayNav');
+  var hdr=document.getElementById('timerDisplay');
+  var pill=document.querySelector('.qnav-header .timer-pill');
+  if(nav)nav.textContent=d;
+  if(hdr)hdr.textContent=d;
+}
+var timerInterval=setInterval(function(){
+  if(timerDone)return;
+  var elapsed=Math.floor((Date.now()-startTime)/1000);
+  updateTimerDisplay(elapsed);
+  if(elapsed>=DURATION){clearInterval(timerInterval);timerDone=true;alert('⏰ Đã hết thời gian làm bài. Bài của bạn sẽ được tự động nộp.');submitQuiz(true);return;}
+},1000);
+
+/* === QNAV === */
+document.querySelectorAll('.qnav-item').forEach(function(item){
+  item.addEventListener('click',function(){
+    var t=item.dataset.target;
+    var rv=document.getElementById('report').style.display!=='none';
+    var el=rv?document.querySelector('.rcard[data-qid="'+t+'"]'):document.getElementById(t);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+function markAnswered(navId,cardId){
+  var ni=document.getElementById('nav_'+navId);if(ni)ni.classList.add('answered');
+  var c=document.getElementById(cardId);if(c)c.classList.add('answered');
+}
+
+/* === MCQ === */
+document.querySelectorAll('.opts .opt').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(document.getElementById('report').style.display!=='none')return;
+    var q=btn.closest('.opts').dataset.q;
+    document.querySelectorAll('.opts[data-q="'+q+'"] .opt').forEach(function(b){b.classList.remove('selected');});
+    btn.classList.add('selected');
+    markAnswered(q,q);
+  });
+});
+
+/* === TF === */
+document.querySelectorAll('.tf-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(document.getElementById('report').style.display!=='none')return;
+    var grp=btn.closest('.tf-btns');
+    grp.querySelectorAll('.tf-btn').forEach(function(b){b.classList.remove('sel-true','sel-false');});
+    btn.classList.add(btn.dataset.v==='true'?'sel-true':'sel-false');
+    var card=btn.closest('.qcard');
+    var allDone=Array.from(card.querySelectorAll('.tf-btns')).every(function(g){return g.querySelector('.sel-true,.sel-false');});
+    if(allDone)markAnswered('ds'+card.dataset.dsQ,'ds'+card.dataset.dsQ);
+  });
+});
+
+/* === SAQ === */
+document.querySelectorAll('.saq-input').forEach(function(inp){
+  inp.addEventListener('input',function(){
+    var id='saq'+inp.dataset.q;
+    if(inp.value.trim()){inp.classList.add('answered');markAnswered(id,id);}
+    else{inp.classList.remove('answered');var ni=document.getElementById('nav_'+id);if(ni)ni.classList.remove('answered');var c=document.getElementById(id);if(c)c.classList.remove('answered');}
+  });
+});
+
+/* === SUBMIT === */
+function normNum(v){return parseFloat(String(v).trim().replace(',','.'))}
+function closeEnough(a,b){var na=normNum(a),nb=normNum(b);if(isNaN(na)||isNaN(nb))return String(a).trim().toLowerCase()===String(b).trim().toLowerCase();return Math.abs(na-nb)<0.011;}
+
+function pad2(n){return n<10?'0'+n:''+n;}
+function tryClose(){if(window.close)window.close();else history.back();}
+
+function submitQuiz(forced){
+  if(document.getElementById('report').style.display!=='none')return;
+  if(!forced){if(!confirm('Bạn có chắc chắn muốn nộp bài không?\nSau khi nộp, bạn sẽ KHÔNG thể chỉnh sửa câu trả lời.'))return;}
+  timerDone=true;clearInterval(timerInterval);
+  var elapsed=Math.floor((Date.now()-startTime)/1000);
+  var s1=0,s2=0,s3=0,correctCount=0,answered=0;
+  var TOTAL=10;var W=1;
+  var rhtml='';
+
+  /* --- Phần I: MCQ --- */
+  rhtml+='<div class="section-header"><div class="section-num">I</div><div><div class="section-title">Phần I · Đánh giá</div></div></div>';
+  ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'].forEach(function(qid){
+    var card=document.querySelector('#'+qid);if(!card)return;
+    var opts=card.querySelector('.opts');
+    var correct=opts.dataset.ans;
+    var sel=opts.querySelector('.opt.selected');
+    var given=sel?sel.dataset.v:'';
+    var isRight=(given===correct);
+    if(given)answered++;
+    if(isRight){correctCount++;s1+=W;}
+    var ni=document.getElementById('nav_'+qid);
+    if(ni){ni.classList.remove('answered');ni.classList.add(given?(isRight?'correct':'incorrect'):'incorrect');}
+    var qhtml=card.querySelector('.qtext').innerHTML;
+    var sol=card.querySelector('.solution-box').innerHTML;
+    var optsClone=opts.cloneNode(true);
+    optsClone.style.marginBottom='1.2rem';
+    optsClone.querySelectorAll('.opt').forEach(function(opt){
+      opt.style.pointerEvents='none';opt.classList.remove('selected');
+      var v=opt.dataset.v;var key=opt.querySelector('.opt-key');
+      if(v===given){opt.style.backgroundColor=isRight?'var(--green-light)':'var(--red-light)';opt.style.borderColor=isRight?'var(--green)':'var(--red)';if(key){key.style.backgroundColor=isRight?'var(--green)':'var(--red)';key.style.color='white';}}
+      if(v===correct&&!isRight){opt.style.borderColor='#1a7a00';opt.style.borderWidth='3px';opt.style.borderStyle='dashed';}
+    });
+    var qnum=card.querySelector('.qnum-badge').textContent;
+    rhtml+='<div class="rcard" data-qid="'+qid+'"><div style="font-size:20px;font-weight:bold;color:var(--muted);margin-bottom:.5rem;">'+qnum+'</div><div class="rcard-q">'+qhtml+'</div>'+optsClone.outerHTML+'<div class="solution-box">'+sol+'</div></div>';
+  });
+
+  /* --- Phần II: DS --- */
+  
+  [].forEach(function(n){
+    var card=document.querySelector('#ds'+n);if(!card)return;
+    var scenario=card.querySelector('.tf-scenario').innerHTML;
+    var sol=card.querySelector('.solution-box').innerHTML;
+    var cardClone=card.cloneNode(true);
+    var ct=cardClone.querySelector('.qcard-top');if(ct)ct.remove();
+    var cs=cardClone.querySelector('.solution-box');if(cs)cs.remove();
+    var correctSubs=0;var allAnswered=true;
+    ['a','b','c','d'].forEach(function(s,idx){
+      var cloneItems=cardClone.querySelectorAll('.tf-item');
+      var cloneItem=cloneItems[idx];if(!cloneItem)return;
+      var btnsEl=cloneItem.querySelector('.tf-btns');if(!btnsEl)return;
+      var correctVal=btnsEl.dataset.correct;
+      var selBtn=btnsEl.querySelector('.sel-true,.sel-false');
+      var given=selBtn?selBtn.dataset.v:'';
+      if(!given)allAnswered=false;
+      var isRight=(given===correctVal);
+      if(isRight)correctSubs++;
+      btnsEl.querySelectorAll('.tf-btn').forEach(function(btn){
+        btn.style.pointerEvents='none';btn.classList.remove('sel-true','sel-false');
+        var v=btn.dataset.v;
+        if(v===given){btn.style.backgroundColor=isRight?'var(--green-light)':'var(--red-light)';btn.style.borderColor=isRight?'var(--green)':'var(--red)';btn.style.color=isRight?'var(--green)':'var(--red)';}
+        if(v===correctVal){btn.innerHTML+=' ✓';if(v!==given){btn.style.borderColor='#1a7a00';btn.style.borderWidth='3px';btn.style.borderStyle='dashed';btn.style.color='#1a7a00';}}
+      });
+    });
+    if(allAnswered)answered++;
+    var dsMap=[0,0.1,0.25,0.5,1.0];
+    var totItems=cardClone.querySelectorAll('.tf-item').length;var qScore=(totItems>0&&correctSubs===totItems)?W:0;
+    s2+=qScore;if(qScore>=W-0.001)correctCount++;
+    var ni=document.getElementById('nav_ds'+n);
+    if(ni){ni.classList.remove('answered');ni.classList.add(qScore>=1?'correct':'incorrect');}
+    var qnum=card.querySelector('.qnum-badge').textContent;
+    var imgEl=card.querySelector('.img-thumb-wrap');var imgHtml=imgEl?imgEl.outerHTML:'';
+    rhtml+='<div class="rcard" data-qid="ds'+n+'"><div style="font-size:20px;font-weight:bold;color:var(--muted);margin-bottom:.5rem;">'+qnum+'</div><div class="rcard-q tf-scenario">'+scenario+'</div>'+imgHtml+cardClone.innerHTML+'<div class="solution-box">'+sol+'</div></div>';
+  });
+
+  /* --- Phần III: SAQ --- */
+  
+  [].forEach(function(n){
+    var card=document.querySelector('#saq'+n);if(!card)return;
+    var sqText=card.querySelector('.qtext').innerHTML;
+    var sqSol=card.querySelector('.solution-box').innerHTML;
+    var inp=card.querySelector('.saq-input');
+    var sCorrect=inp?inp.dataset.ans:'';
+    var sGiven=inp?inp.value.trim():'';
+    var sRight=closeEnough(sGiven,sCorrect);
+    if(sGiven)answered++;
+    if(sRight){correctCount++;s3+=W;}
+    var ni=document.getElementById('nav_saq'+n);
+    if(ni){ni.classList.remove('answered');ni.classList.add(sGiven?(sRight?'correct':'incorrect'):'incorrect');}
+    var imgEl=card.querySelector('.img-thumb-wrap');var imgHtml=imgEl?imgEl.outerHTML:'';
+    var qnum=card.querySelector('.qnum-badge').textContent;
+    rhtml+='<div class="rcard" data-qid="saq'+n+'"><div style="font-size:20px;font-weight:bold;color:var(--muted);margin-bottom:.5rem;">'+qnum+'</div><div class="rcard-q">'+sqText+'</div>'+imgHtml;
+    rhtml+='<div class="saq-result"><span>Bạn điền:</span>';
+    if(sGiven){rhtml+='<span class="saq-given '+(sRight?'correct':'wrong')+'">'+sGiven+'</span>';if(!sRight)rhtml+='<span class="saq-correct-ans">✓ Đáp án đúng: <strong>'+sCorrect+'</strong></span>';}
+    else{rhtml+='<span class="saq-given wrong">Chưa làm</span><span class="saq-correct-ans">✓ Đáp án đúng: <strong>'+sCorrect+'</strong></span>';}
+    rhtml+='</div><div class="solution-box">'+sqSol+'</div></div>';
+  });
+
+  var totalScore=Math.round((s1+s2+s3)*100)/100;
+  var mm=Math.floor(elapsed/60),ss=elapsed%60;
+
+  /* Sidebar: timer → score */
+  var timerNav=document.getElementById('timerDisplayNav');
+  if(timerNav){timerNav.textContent=totalScore+'/'+TOTAL;var pill=timerNav.closest('.timer-pill');if(pill)pill.classList.add('score-mode');}
+  
+  var dot=document.getElementById('timerDotNav');if(dot){dot.style.animation='none';dot.style.background='transparent';}
+  var subBtn=document.getElementById('qnavSubmitBtn');
+  if(subBtn){subBtn.textContent='Kết thúc';subBtn.style.background='var(--red)';subBtn.onclick=tryClose;}
+
+  /* Stats */
+  document.getElementById('rAnswered').textContent=answered+'/'+TOTAL;
+  document.getElementById('rCorrect').textContent=correctCount+'/'+TOTAL+' câu';
+  document.getElementById('rIncorrect').textContent=(TOTAL-correctCount)+' câu';
+  document.getElementById('rTime').textContent=pad2(mm)+':'+pad2(ss);
+
+  /* Inject review */
+  document.getElementById('reportDetail').innerHTML=rhtml;
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([document.getElementById('reportDetail')]);}
+
+  /* Switch views */
+  document.getElementById('quiz').style.display='none';
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='none';
+  document.getElementById('report').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  SCORM.report(totalScore,elapsed);
+}
+
+/* === LIGHTBOX === */
+function openLb(img){var lb=document.getElementById('lightboxOverlay');lb.querySelector('img').src=img.src;lb.classList.add('active');}
+document.getElementById('lightboxOverlay').addEventListener('click',function(){this.classList.remove('active');});
+
+</script>
+</body></html>
